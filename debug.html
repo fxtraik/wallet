@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تشخيص المحفظة - Wallet Debug</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #FF9500;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .status {
+            background: #f9f9f9;
+            border-left: 4px solid #FF9500;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+        
+        .status.success {
+            border-left-color: #4CAF50;
+            background: #f1f8f4;
+        }
+        
+        .status.error {
+            border-left-color: #F44336;
+            background: #fdf1f1;
+        }
+        
+        .status.warning {
+            border-left-color: #FFC107;
+            background: #fffbf0;
+        }
+        
+        .section {
+            margin: 30px 0;
+        }
+        
+        .section h2 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #FF9500;
+            padding-bottom: 10px;
+        }
+        
+        .step {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-right: 4px solid #FF9500;
+        }
+        
+        .step h3 {
+            color: #FF9500;
+            margin-bottom: 8px;
+        }
+        
+        .step p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .code {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin: 10px 0;
+        }
+        
+        .button {
+            background: #FF9500;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            font-family: inherit;
+        }
+        
+        .button:hover {
+            background: #E68A00;
+        }
+        
+        .button-group {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .link {
+            color: #FF9500;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .link:hover {
+            text-decoration: underline;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #f5f5f5;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .check-mark {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .cross-mark {
+            color: #F44336;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 تشخيص مشاكل الاتصال بالمحفظة</h1>
+        
+        <!-- System Status -->
+        <div class="section">
+            <h2>حالة النظام</h2>
+            <table>
+                <tr>
+                    <th>الفحص</th>
+                    <th>الحالة</th>
+                    <th>التفاصيل</th>
+                </tr>
+                <tr>
+                    <td>متصفح حديث</td>
+                    <td id="browserCheck">✓</td>
+                    <td id="browserDetail">Chrome/Firefox/Safari</td>
+                </tr>
+                <tr>
+                    <td>JavaScript مفعل</td>
+                    <td id="jsCheck">✓</td>
+                    <td id="jsDetail">نعم</td>
+                </tr>
+                <tr>
+                    <td>Web3.js محمل</td>
+                    <td id="web3Check">جاري التحميل...</td>
+                    <td id="web3Detail">-</td>
+                </tr>
+                <tr>
+                    <td>Ethereum Provider</td>
+                    <td id="ethereumCheck">جاري الفحص...</td>
+                    <td id="ethereumDetail">-</td>
+                </tr>
+            </table>
+        </div>
+        
+        <!-- Troubleshooting Steps -->
+        <div class="section">
+            <h2>خطوات حل المشكلة</h2>
+            
+            <div class="step">
+                <h3>1️⃣ تحقق من تثبيت المحفظة</h3>
+                <p>تأكد من تثبيت إحدى المحافظ التالية:</p>
+                <ul style="margin: 10px 0 0 20px; color: #666;">
+                    <li><a href="https://metamask.io/" target="_blank" class="link">MetaMask</a></li>
+                    <li><a href="https://trustwallet.com/" target="_blank" class="link">Trust Wallet</a></li>
+                    <li><a href="https://www.coinbase.com/wallet" target="_blank" class="link">Coinbase Wallet</a></li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3>2️⃣ فعّل المحفظة</h3>
+                <p>انقر على أيقونة المحفظة في شريط المتصفح وتأكد من أنها نشطة</p>
+            </div>
+            
+            <div class="step">
+                <h3>3️⃣ أعد تحميل الصفحة</h3>
+                <p>اضغط على F5 أو Ctrl+R لإعادة تحميل الصفحة</p>
+            </div>
+            
+            <div class="step">
+                <h3>4️⃣ تحقق من الإعدادات</h3>
+                <p>تأكد من أن المحفظة مسموح لها بالوصول إلى هذا الموقع</p>
+            </div>
+            
+            <div class="step">
+                <h3>5️⃣ جرب متصفح مختلف</h3>
+                <p>إذا لم تنجح الخطوات السابقة، جرب متصفح آخر مثل Chrome أو Firefox</p>
+            </div>
+        </div>
+        
+        <!-- Common Issues -->
+        <div class="section">
+            <h2>مشاكل شائعة وحلولها</h2>
+            
+            <div class="step">
+                <h3>❌ "يرجى تثبيت محفظة"</h3>
+                <p><strong>السبب:</strong> المحفظة غير مثبتة أو غير مفعلة</p>
+                <p><strong>الحل:</strong></p>
+                <ul style="margin: 10px 0 0 20px; color: #666;">
+                    <li>ثبت MetaMask من https://metamask.io/</li>
+                    <li>أعد تحميل الصفحة بعد التثبيت</li>
+                    <li>تأكد من تفعيل المحفظة</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3>❌ "خطأ في الاتصال"</h3>
+                <p><strong>السبب:</strong> مشكلة في الاتصال بالشبكة</p>
+                <p><strong>الحل:</strong></p>
+                <ul style="margin: 10px 0 0 20px; color: #666;">
+                    <li>تحقق من اتصال الإنترنت</li>
+                    <li>أعد تشغيل المحفظة</li>
+                    <li>جرب الاتصال مرة أخرى</li>
+                </ul>
+            </div>
+            
+            <div class="step">
+                <h3>❌ "رفض الوصول"</h3>
+                <p><strong>السبب:</strong> المحفظة رفضت طلب الوصول</p>
+                <p><strong>الحل:</strong></p>
+                <ul style="margin: 10px 0 0 20px; color: #666;">
+                    <li>انقر على أيقونة المحفظة</li>
+                    <li>ابحث عن الموقع في الطلبات المعلقة</li>
+                    <li>وافق على الوصول</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Testing -->
+        <div class="section">
+            <h2>اختبار الاتصال</h2>
+            <div class="button-group">
+                <button class="button" onclick="testWallet()">اختبر المحفظة</button>
+                <button class="button" onclick="showConsole()">اعرض سجل الأخطاء</button>
+                <button class="button" onclick="location.href='index.html'">العودة للموقع</button>
+            </div>
+        </div>
+        
+        <!-- Debug Output -->
+        <div class="section">
+            <h2>معلومات التشخيص</h2>
+            <div id="debugOutput" class="status"></div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script>
+        // Check system status
+        function checkSystem() {
+            // Browser check
+            const browserInfo = navigator.userAgent;
+            document.getElementById('browserDetail').textContent = browserInfo.substring(0, 50) + '...';
+            
+            // JavaScript check
+            document.getElementById('jsCheck').textContent = '✓';
+            document.getElementById('jsDetail').textContent = 'مفعل';
+            
+            // Web3 check
+            if (typeof Web3 !== 'undefined') {
+                document.getElementById('web3Check').innerHTML = '<span class="check-mark">✓</span>';
+                document.getElementById('web3Detail').textContent = 'محمل بنجاح';
+            } else {
+                document.getElementById('web3Check').innerHTML = '<span class="cross-mark">✗</span>';
+                document.getElementById('web3Detail').textContent = 'خطأ في التحميل';
+            }
+            
+            // Ethereum provider check
+            if (typeof window.ethereum !== 'undefined') {
+                document.getElementById('ethereumCheck').innerHTML = '<span class="check-mark">✓</span>';
+                document.getElementById('ethereumDetail').textContent = 'متاح';
+                
+                // Get provider info
+                const providerInfo = window.ethereum.isMetaMask ? 'MetaMask' : 
+                                   window.ethereum.isTrustWallet ? 'Trust Wallet' : 
+                                   'محفظة أخرى';
+                document.getElementById('ethereumDetail').textContent = providerInfo;
+            } else {
+                document.getElementById('ethereumCheck').innerHTML = '<span class="cross-mark">✗</span>';
+                document.getElementById('ethereumDetail').textContent = 'غير متاح - تأكد من تثبيت المحفظة';
+            }
+        }
+        
+        // Test wallet connection
+        function testWallet() {
+            const output = document.getElementById('debugOutput');
+            output.innerHTML = '<p>جاري الاختبار...</p>';
+            
+            if (typeof window.ethereum === 'undefined') {
+                output.innerHTML = '<div class="status error">❌ لم يتم العثور على محفظة. يرجى تثبيت MetaMask أو Trust Wallet</div>';
+                return;
+            }
+            
+            // Try to get accounts
+            window.ethereum.request({ method: 'eth_accounts' })
+                .then(accounts => {
+                    if (accounts.length > 0) {
+                        output.innerHTML = `<div class="status success">✓ تم الاتصال بنجاح!<br>العنوان: ${accounts[0]}</div>`;
+                    } else {
+                        output.innerHTML = '<div class="status warning">⚠️ لم يتم تسجيل الدخول. انقر على زر ربط المحفظة</div>';
+                    }
+                })
+                .catch(error => {
+                    output.innerHTML = `<div class="status error">❌ خطأ: ${error.message}</div>`;
+                });
+        }
+        
+        // Show console
+        function showConsole() {
+            alert('افتح أدوات المطور (F12) واذهب إلى تبويب Console لرؤية الأخطاء');
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', checkSystem);
+    </script>
+</body>
+</html>
+

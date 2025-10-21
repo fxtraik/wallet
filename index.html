@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Wallet - Digital Assets Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-wallet"></i>
+                    <span>Crypto Wallet</span>
+                </div>
+                <nav class="nav-desktop">
+                    <a href="#" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">Wallets</a>
+                    <a href="#" class="nav-link">Transfer</a>
+                    <a href="#" class="nav-link">Assets</a>
+                </nav>
+                <div class="header-actions">
+                    <button id="connectWallet" class="btn btn-primary">Connect Wallet</button>
+                    <button id="disconnectWallet" class="btn btn-outline" style="display: none; margin-left: 10px;">Disconnect</button>
+                    <button id="menuToggle" class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Wallets</a>
+        <a href="#" class="nav-link">Transfer</a>
+        <a href="#" class="nav-link">Assets</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Manage your digital assets and cryptocurrencies</p>
+                </div>
+                <button class="btn-icon">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-bar">
+                <input type="text" placeholder="Search cryptocurrencies..." id="searchInput">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <!-- Wallet Balance Card -->
+            <div class="wallet-card">
+                <div class="wallet-header">
+                    <div>
+                        <p class="wallet-label">Total Balance</p>
+                        <div class="balance-display">
+                            <h2 id="balanceAmount">$0.00</h2>
+                            <button id="toggleBalance" class="btn-icon-small">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <p class="wallet-currency">USD (United States Dollar)</p>
+                    </div>
+                    <button class="btn-icon-large">
+                        <i class="fas fa-lock"></i>
+                    </button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn" data-action="send">
+                        <i class="fas fa-arrow-up-right"></i>
+                        <span>Send</span>
+                    </button>
+                    <button class="action-btn" data-action="receive">
+                        <i class="fas fa-arrow-down-left"></i>
+                        <span>Receive</span>
+                    </button>
+                    <button class="action-btn" data-action="transfer">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Transfer</span>
+                    </button>
+                    <button class="action-btn" data-action="wallets">
+                        <i class="fas fa-wallet"></i>
+                        <span>Wallets</span>
+                    </button>
+                </div>
+
+                <p class="wallet-note">Access, verify and withdraw your assets securely</p>
+            </div>
+
+            <!-- Vault Connection Button -->
+            <button id="vaultButton" class="btn-vault">
+                <i class="fas fa-lock"></i>
+                Connect Vault with Trust Wallet
+            </button>
+
+            <!-- Crypto Assets Section -->
+            <div class="crypto-section">
+                <h3>Cryptocurrencies</h3>
+                <div class="crypto-list" id="cryptoList">
+                    <!-- Will be filled from JavaScript -->
+                </div>
+            </div>
+
+            <!-- Wallet Address Display -->
+            <div class="wallet-info">
+                <h3>Wallet Information</h3>
+                <div class="wallet-details">
+                    <div class="detail-item">
+                        <label>Wallet Address:</label>
+                        <div class="address-display">
+                            <span id="walletAddress">Not Connected</span>
+                            <button id="copyAddress" class="btn-copy">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Network:</label>
+                        <span id="networkName">Ethereum Mainnet</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Balance (ETH):</label>
+                        <span id="ethBalance">0.00 ETH</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="transaction-section">
+                <h3>Transaction History</h3>
+                <div class="transaction-list" id="transactionList">
+                    <p class="empty-state">No transactions yet</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Send Dialog -->
+    <div id="sendDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>Send Cryptocurrency</h2>
+                <button class="btn-close" data-dialog="sendDialog">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="dialog-body">
+                <div class="form-group">
+                    <label>Select Blockchain</label>
+                    <select id="sendBlockchain" class="form-input">
+                        <option value="ETH">USDT on Ethereum (ETH)</option>
+                        <option value="BNB">USDT on Binance (BNB)</option>
+                        <option value="TRX">USDT on Tron (TRX)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Recipient Address</label>
+                    <input type="text" id="recipientAddress" placeholder="Enter wallet address" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="sendAmount" placeholder="Enter amount" class="form-input" step="0.0001">
+                </div>
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Verify the address before sending - funds cannot be recovered after transfer</p>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-outline" data-dialog="sendDialog">Cancel</button>
+                    <button class="btn btn-primary" id="confirmSend">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receive Dialog -->
+    <div id="receiveDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>Receive Cryptocurrency</h2>
+                <button class="btn-close" data-dialog="receiveDialog">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="dialog-body">
+                <p class="dialog-description">Share your wallet address to receive cryptocurrencies</p>
+                <div class="form-group">
+                    <label>Select Blockchain</label>
+                    <select id="receiveBlockchain" class="form-input">
+                        <option value="ETH">USDT on Ethereum (ETH)</option>
+                        <option value="BNB">USDT on Binance (BNB)</option>
+                        <option value="TRX">USDT on Tron (TRX)</option>
+                    </select>
+                </div>
+                <div class="address-box">
+                    <p class="address-label">Your Wallet Address</p>
+                    <p id="receiveAddress" class="address-text">Not Connected</p>
+                    <button id="copyReceiveAddress" class="btn btn-outline">
+                        <i class="fas fa-copy"></i>
+                        Copy Address
+                    </button>
+                </div>
+                <div class="info-box">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Ensure the sender uses the same blockchain network when sending</p>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-primary" data-dialog="receiveDialog">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transfer Dialog -->
+    <div id="transferDialog" class="dialog">
+        <div class="dialog-content">
+            <div class="dialog-header">
+                <h2>Transfer Cryptocurrency</h2>
+                <button class="btn-close" data-dialog="transferDialog">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="dialog-body">
+                <div class="form-group">
+                    <label>From</label>
+                    <select id="fromCrypto" class="form-input">
+                        <option value="ETH">USDT on Ethereum (ETH)</option>
+                        <option value="BNB">USDT on Binance (BNB)</option>
+                        <option value="TRX">USDT on Tron (TRX)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="transferAmount" placeholder="Enter amount" class="form-input" step="0.01">
+                </div>
+                <div class="swap-button">
+                    <button id="swapButton" class="btn-icon-swap">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>To</label>
+                    <select id="toCrypto" class="form-input">
+                        <option value="BNB">USDT on Binance (BNB)</option>
+                        <option value="ETH">USDT on Ethereum (ETH)</option>
+                        <option value="TRX">USDT on Tron (TRX)</option>
+                    </select>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-outline" data-dialog="transferDialog">Cancel</button>
+                    <button class="btn btn-primary" id="confirmTransfer">Transfer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation (Mobile) -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-wallet"></i>
+            <span>Wallets</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-exchange-alt"></i>
+            <span>Transfer</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+        </a>
+    </nav>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
